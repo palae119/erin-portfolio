@@ -3,14 +3,14 @@
   let opener;
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries => {
-      for (const entry of entries) {
+      for (const [index, entry] of entries.entries()) {
         if (!entry.isIntersecting) continue;
-        entry.target.animate([{transform:'translateY(7px)'}, {transform:'translateY(0)'}], {duration:280});
+        entry.target.animate([{opacity:.7,transform:'translateY(10px)'}, {opacity:1,transform:'translateY(0)'}], {duration:460,delay:Math.min(index,3)*40,easing:'cubic-bezier(.22,.68,.2,1)'});
         reveal.unobserve(entry.target);
       }
     });
-    document.querySelectorAll('.piece, .board').forEach(item => reveal.observe(item));
-    const stack = document.querySelector('.assemblage');
+    document.querySelectorAll('.piece, .board, .section-head, .facts section, .portrait-stamp').forEach(item => reveal.observe(item));
+    const stack = document.querySelector('.cover-collage');
     stack?.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse') return;
       const bounds = stack.getBoundingClientRect();
