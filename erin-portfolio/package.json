@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "audit:contrast": "node scripts/audit-contrast.mjs"
+    "preview:offline": "node scripts/portable.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
